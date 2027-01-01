@@ -6,7 +6,6 @@ import json
 from typing import Any
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 
 def _build_json_viewer_html(json_text: str, element_id: str) -> str:
@@ -27,12 +26,12 @@ def _build_json_viewer_html(json_text: str, element_id: str) -> str:
     color: #111827;
   }}
   .viewer-shell {{
-    border: 1px solid #26272f;
-    border-radius: 12px;
+    border: 1px solid #3A143A;
+    border-radius: 16px;
     overflow: hidden;
-    background: #0d0e13;
-    color: #e5e7eb;
-    box-shadow: 0 6px 20px rgba(17, 24, 39, 0.08);
+    background: #180517;
+    color: #F6F3F6;
+    box-shadow: 0 10px 28px rgba(35, 9, 34, 0.16);
   }}
   .toolbar {{
     display: flex;
@@ -40,9 +39,9 @@ def _build_json_viewer_html(json_text: str, element_id: str) -> str:
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 10px 14px;
-    background: #14161d;
-    border-bottom: 1px solid #26272f;
+    padding: 12px 16px;
+    background: #230922;
+    border-bottom: 1px solid rgba(232, 245, 122, 0.16);
   }}
   .toolbar-left, .toolbar-right {{
     display: flex;
@@ -79,9 +78,13 @@ def _build_json_viewer_html(json_text: str, element_id: str) -> str:
     color: #f3d673;
   }}
   .btn-gold {{
-    background: #2b2412;
-    border-color: #b8860b;
-    color: #f3d673;
+    background: #E8F57A;
+    border-color: #E8F57A;
+    color: #1A071A;
+  }}
+  .btn-gold:hover {{
+    background: #E6FA70;
+    color: #1A071A;
   }}
   .badge-ro {{
     font-size: 10.5px;
@@ -161,14 +164,14 @@ def _build_json_viewer_html(json_text: str, element_id: str) -> str:
 <div class="viewer-shell" id="{element_id}">
   <div class="toolbar">
     <div class="toolbar-left">
-      <span class="badge-ro">Read-Only</span>
-      <input id="search-{element_id}" class="search-input" type="text" placeholder="Search keys or values..." />
+      <span class="badge-ro">Lecture seule</span>
+      <input id="search-{element_id}" class="search-input" type="text" placeholder="Rechercher clé ou valeur…" />
       <span id="match-{element_id}" class="match-info"></span>
     </div>
     <div class="toolbar-right">
-      <button class="btn" id="expand-{element_id}" type="button">Expand All</button>
-      <button class="btn" id="collapse-{element_id}" type="button">Collapse All</button>
-      <button class="btn btn-gold" id="copy-{element_id}" type="button">Copy JSON</button>
+      <button class="btn" id="expand-{element_id}" type="button">Tout déplier</button>
+      <button class="btn" id="collapse-{element_id}" type="button">Tout replier</button>
+      <button class="btn btn-gold" id="copy-{element_id}" type="button">Copier</button>
     </div>
   </div>
   <div class="tree-viewport" id="tree-{element_id}"></div>
@@ -398,12 +401,12 @@ def render_raw_json_viewer(
     top_left, top_right = st.columns([3, 1])
     with top_left:
         st.caption(
-            f"Original unmodified execution JSON for `{workflow_id}` "
-            f"({len(pretty_json):,} chars · read-only)."
+            f"Données JSON d’origine pour `{workflow_id}` "
+            f"({len(pretty_json):,} caractères · lecture seule)."
         )
     with top_right:
         st.download_button(
-            label="Download JSON",
+            label="Télécharger JSON",
             data=pretty_json.encode("utf-8"),
             file_name=f"{workflow_id}.json",
             mime="application/json",
@@ -411,8 +414,7 @@ def render_raw_json_viewer(
             use_container_width=True,
         )
 
-    components.html(
+    st.iframe(
         _build_json_viewer_html(pretty_json, f"json_{safe_dom_id}"),
         height=560,
-        scrolling=True,
     )

@@ -1,4 +1,4 @@
-"""Design system: Dark obsidian sidebar, clean light workspace, black/white/gold accents."""
+"""Design system — Thème Olyra Digital (Aubergine & Lime)."""
 
 from __future__ import annotations
 
@@ -34,183 +34,286 @@ def lucide_icon(name: str, *, size: int = 16, color: str = "currentColor") -> st
 
 ADMIN_DASHBOARD_CSS = """
 <style>
-    /* --- Global Light SaaS Workspace --- */
-    .stApp {
-        background: #f5f6f8;
-        color: #111827;
-        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-    }
-    pre {
-    display:none;
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+    :root {
+        --olyra-aubergine: #230922;
+        --olyra-aubergine-mid: #2B0D2B;
+        --olyra-aubergine-deep: #180517;
+        --olyra-lime: #E8F57A;
+        --olyra-lime-bright: #E6FA70;
+        --olyra-ink: #1E0A1D;
+        --olyra-ink-dark: #1A071A;
+        --olyra-muted: #5A4D59;
+        --olyra-lavender: #CBBAC9;
+        --olyra-surface: #FFFFFF;
+        --olyra-surface-soft: #F6F3F6;
+        --olyra-border: #E2DAE2;
+        --olyra-ease: cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    header[data-testid="stHeader"] {
-        background: rgba(245, 246, 248, 0.85);
-        backdrop-filter: blur(8px);
+    /* --- Animations subtiles --- */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pulseDot {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 1;
+            box-shadow: 0 0 0 0 rgba(232, 245, 122, 0.65);
+        }
+        50% {
+            transform: scale(1.12);
+            opacity: 0.9;
+            box-shadow: 0 0 0 6px rgba(232, 245, 122, 0);
+        }
+    }
+
+    @keyframes pulseAmber {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 1;
+            box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55);
+        }
+        50% {
+            transform: scale(1.15);
+            opacity: 0.85;
+            box-shadow: 0 0 0 5px rgba(217, 119, 6, 0);
+        }
+    }
+
+    .stagger-1 { animation-delay: 0.04s; }
+    .stagger-2 { animation-delay: 0.09s; }
+    .stagger-3 { animation-delay: 0.14s; }
+    .stagger-4 { animation-delay: 0.19s; }
+    .stagger-5 { animation-delay: 0.24s; }
+    .stagger-6 { animation-delay: 0.29s; }
+
+    /* --- Masquer les éléments Streamlit par défaut --- */
+    #MainMenu,
+    header[data-testid="stHeader"],
+    footer,
+    div[data-testid="stToolbar"],
+    div[data-testid="stDecoration"],
+    div[data-testid="stStatusWidget"] {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+    }
+
+    /* --- Workspace Global --- */
+    .stApp {
+        background: var(--olyra-surface-soft);
+        color: var(--olyra-ink);
+        font-family: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, sans-serif;
     }
 
     .block-container {
-        max-width: 1320px;
-        padding-top: 1.5rem;
-        padding-bottom: 3rem;
+        max-width: 1360px;
+        padding-top: 1.5rem !important;
+        padding-bottom: 3rem !important;
     }
 
-    /* --- Dark Obsidian Sidebar with Gold Accents --- */
+    /* --- Sidebar Aubergine Profond --- */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0b0c10 0%, #14151a 100%) !important;
-        border-right: 1px solid #26272f !important;
-    }
-    .st-emotion-cache-8bt36l{
-    display:none !important;
+        background: linear-gradient(180deg, #2B0D2B 0%, #230922 52%, #180517 100%) !important;
+        border-right: 1px solid rgba(232, 245, 122, 0.14) !important;
     }
 
     section[data-testid="stSidebar"] * {
-        color: #e5e7eb;
+        color: #FFFFFF;
+        font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
     }
 
-    section[data-testid="stSidebar"] .stRadio label {
-        padding: 0.48rem 0.65rem;
-        border-radius: 9px;
-        margin-bottom: 0.2rem;
-        transition: background 0.16s ease, border-color 0.16s ease;
-        border: 1px solid transparent;
+    /* Boutons de navigation « pills » dans la sidebar */
+    section[data-testid="stSidebar"] .stButton > button {
+        border-radius: 12px !important;
+        font-weight: 600 !important;
+        font-size: 0.88rem !important;
+        text-align: left !important;
+        justify-content: flex-start !important;
+        padding: 0.62rem 0.95rem !important;
+        margin-bottom: 0.2rem !important;
+        border: 1px solid transparent !important;
+        background: rgba(255, 255, 255, 0.04) !important;
+        color: var(--olyra-lavender) !important;
+        transition: all 0.25s var(--olyra-ease) !important;
     }
 
-    section[data-testid="stSidebar"] .stRadio label:hover {
-        background: rgba(212, 175, 55, 0.10);
-        border-color: rgba(212, 175, 55, 0.28);
+    section[data-testid="stSidebar"] .stButton > button:hover {
+        background: rgba(232, 245, 122, 0.12) !important;
+        border-color: rgba(232, 245, 122, 0.35) !important;
+        color: #FFFFFF !important;
+        transform: translateX(2px);
     }
 
-    section[data-testid="stSidebar"] div[data-testid="stSelectbox"] > div > div {
-        background: #1b1d24 !important;
-        border: 1px solid #30323c !important;
-        color: #f9fafb !important;
+    section[data-testid="stSidebar"] .stButton > button[kind="primary"] {
+        background: var(--olyra-lime) !important;
+        border-color: var(--olyra-lime) !important;
+        color: var(--olyra-ink-dark) !important;
+        font-weight: 800 !important;
+        box-shadow: 0 6px 18px rgba(232, 245, 122, 0.22) !important;
     }
 
+    section[data-testid="stSidebar"] .stButton > button[kind="primary"]:hover {
+        background: var(--olyra-lime-bright) !important;
+        color: var(--olyra-ink-dark) !important;
+        transform: translateX(2px);
+    }
+
+    section[data-testid="stSidebar"] div[data-testid="stSelectbox"] > div > div,
     section[data-testid="stSidebar"] input {
-        background: #1b1d24 !important;
-        border: 1px solid #30323c !important;
-        color: #f9fafb !important;
+        background: rgba(24, 5, 23, 0.85) !important;
+        border: 1px solid rgba(203, 186, 201, 0.28) !important;
+        border-radius: 10px !important;
+        color: #FFFFFF !important;
+    }
+
+    section[data-testid="stSidebar"] label {
+        color: var(--olyra-lavender) !important;
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
     }
 
     .sidebar-brand {
-        padding: 0.4rem 0.2rem 1rem 0.2rem;
-        border-bottom: 1px solid #26272f;
-        margin-bottom: 1rem;
+        padding: 0.35rem 0.2rem 1.05rem 0.2rem;
+        border-bottom: 1px solid rgba(203, 186, 201, 0.16);
+        margin-bottom: 1.05rem;
     }
 
     .sidebar-brand-title {
-        font-size: 1.08rem;
-        font-weight: 700;
-        color: #ffffff;
-        letter-spacing: -0.015em;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #FFFFFF;
+        letter-spacing: -0.025em;
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.55rem;
     }
 
     .sidebar-brand-dot {
         width: 10px;
         height: 10px;
         border-radius: 999px;
-        background: linear-gradient(135deg, #f3d673 0%, #b8860b 100%);
-        box-shadow: 0 0 12px rgba(212, 175, 55, 0.55);
+        background: var(--olyra-lime);
         display: inline-block;
+        animation: pulseDot 2.4s ease-in-out infinite;
     }
 
     .sidebar-brand-sub {
-        font-size: 0.74rem;
-        color: #9ca3af;
-        margin-top: 0.22rem;
-        letter-spacing: 0.04em;
+        font-size: 0.72rem;
+        color: var(--olyra-lavender);
+        margin-top: 0.28rem;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
+        font-weight: 600;
+    }
+
+    .sidebar-section-label {
+        font-size: 0.69rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--olyra-lavender);
+        opacity: 0.8;
+        margin: 0.9rem 0 0.45rem 0.15rem;
     }
 
     .sidebar-status-box {
-        background: #16171d;
-        border: 1px solid #2b2d36;
-        border-left: 3px solid #c9a227;
-        border-radius: 10px;
-        padding: 0.72rem 0.85rem;
+        background: rgba(24, 5, 23, 0.72);
+        border: 1px solid rgba(232, 245, 122, 0.2);
+        border-left: 3px solid var(--olyra-lime);
+        border-radius: 12px;
+        padding: 0.8rem 0.9rem;
         margin-top: 1rem;
         font-size: 0.79rem;
     }
 
-    /* --- Light Content Typography & Cards --- */
-    .main-heading-row {
+    /* --- En-tête Hero Aubergine --- */
+    .hero-header {
         display: flex;
         justify-content: space-between;
-        align-items: flex-start;
+        align-items: center;
         flex-wrap: wrap;
         gap: 1rem;
-        background: #ffffff;
-        border: 1px solid #e6e8ec;
-        border-radius: 14px;
-        padding: 1.25rem 1.5rem;
-        box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04), 0 6px 18px rgba(17, 24, 39, 0.03);
-        margin-bottom: 1.25rem;
+        background: linear-gradient(135deg, #2B0D2B 0%, #230922 55%, #180517 100%);
+        border: 1px solid rgba(232, 245, 122, 0.18);
+        border-radius: 18px;
+        padding: 1.55rem 1.85rem;
+        box-shadow: 0 12px 30px rgba(35, 9, 34, 0.14);
+        margin-bottom: 1.35rem;
+        animation: fadeInUp 0.45s var(--olyra-ease) both;
     }
 
     .page-title {
-        font-size: 1.55rem;
-        font-weight: 700;
-        color: #111827;
+        font-size: 1.9rem;
+        font-weight: 800;
+        color: #FFFFFF !important;
         letter-spacing: -0.025em;
+        line-height: 1.15;
         margin: 0;
     }
 
-    .page-subtitle {
-        font-size: 0.9rem;
-        color: #6b7280;
-        margin-top: 0.22rem;
+    .page-title-accent {
+        color: var(--olyra-lime);
     }
 
-    .gold-rule {
-        width: 44px;
-        height: 3px;
-        border-radius: 999px;
-        background: linear-gradient(90deg, #111827 0%, #c9a227 100%);
-        margin-top: 0.55rem;
+    .page-subtitle {
+        font-size: 0.92rem;
+        color: var(--olyra-lavender);
+        margin-top: 0.38rem;
+        line-height: 1.45;
     }
 
     .section-heading {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        font-size: 1.02rem;
-        font-weight: 700;
-        color: #111827;
-        margin: 1.35rem 0 0.7rem 0;
-        letter-spacing: -0.01em;
+        gap: 0.55rem;
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: var(--olyra-ink);
+        margin: 1.45rem 0 0.75rem 0;
+        letter-spacing: -0.015em;
     }
 
-    /* --- KPI Metric Cards --- */
+    /* --- Cartes KPI --- */
     .kpi-card {
-        background: #ffffff;
-        border: 1px solid #e6e8ec;
-        border-radius: 13px;
-        padding: 1rem 1.15rem;
-        box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+        background: var(--olyra-surface);
+        border: 1px solid var(--olyra-border);
+        border-radius: 16px;
+        padding: 1.15rem 1.2rem;
+        box-shadow: 0 2px 8px rgba(35, 9, 34, 0.04);
         height: 100%;
-        transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        transition: transform 0.25s var(--olyra-ease), border-color 0.25s var(--olyra-ease), box-shadow 0.25s var(--olyra-ease);
+        animation: fadeInUp 0.5s var(--olyra-ease) both;
     }
 
     .kpi-card:hover {
-        border-color: #d4af37;
-        box-shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+        transform: translateY(-3px);
+        border-color: var(--olyra-lime);
+        box-shadow: 0 10px 24px rgba(35, 9, 34, 0.09);
     }
 
     .kpi-top {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 0.55rem;
+        gap: 0.4rem;
+        margin-bottom: 0.65rem;
     }
 
     .kpi-label {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: #6b7280;
+        font-size: 0.73rem;
+        font-weight: 700;
+        color: var(--olyra-muted);
         text-transform: uppercase;
         letter-spacing: 0.04em;
     }
@@ -218,160 +321,282 @@ ADMIN_DASHBOARD_CSS = """
     .kpi-icon-wrap {
         width: 32px;
         height: 32px;
-        border-radius: 9px;
-        background: #f9fafb;
-        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: var(--olyra-surface-soft);
+        border: 1px solid var(--olyra-border);
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        flex-shrink: 0;
     }
 
     .kpi-value {
-        font-size: 1.7rem;
-        font-weight: 700;
-        color: #111827;
+        font-size: 1.85rem;
+        font-weight: 800;
+        color: var(--olyra-ink);
         letter-spacing: -0.03em;
-        line-height: 1.15;
+        line-height: 1.1;
     }
 
     .kpi-sub {
         font-size: 0.77rem;
-        color: #6b7280;
-        margin-top: 0.25rem;
+        color: var(--olyra-muted);
+        margin-top: 0.3rem;
     }
 
-    /* --- White Surface Cards --- */
+    /* --- Cartes de contenu --- */
     .saas-card {
-        background: #ffffff;
-        border: 1px solid #e6e8ec;
-        border-radius: 13px;
-        padding: 1.15rem 1.3rem;
-        box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04);
-        margin-bottom: 0.85rem;
+        background: var(--olyra-surface);
+        border: 1px solid var(--olyra-border);
+        border-radius: 16px;
+        padding: 1.25rem 1.4rem;
+        box-shadow: 0 2px 8px rgba(35, 9, 34, 0.04);
+        margin-bottom: 0.9rem;
+        animation: fadeInUp 0.5s var(--olyra-ease) both;
     }
 
-    .saas-card-gold {
-        border-top: 3px solid #c9a227;
+    .saas-card-interactive {
+        transition: transform 0.25s var(--olyra-ease), border-color 0.25s var(--olyra-ease), box-shadow 0.25s var(--olyra-ease);
+    }
+
+    .saas-card-interactive:hover {
+        transform: translateY(-3px);
+        border-color: var(--olyra-lime);
+        box-shadow: 0 12px 26px rgba(35, 9, 34, 0.09);
+    }
+
+    .saas-card-accent {
+        border-top: 3px solid var(--olyra-aubergine);
     }
 
     .saas-card-dark-header {
-        background: #111827;
-        color: #ffffff;
-        border-radius: 12px 12px 0 0;
-        padding: 0.8rem 1.15rem;
+        background: linear-gradient(135deg, #2B0D2B 0%, #230922 100%);
+        color: #FFFFFF;
+        border-radius: 16px 16px 0 0;
+        padding: 0.95rem 1.3rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
-        gap: 0.5rem;
+        gap: 0.6rem;
     }
 
     .saas-card-body {
-        background: #ffffff;
-        border: 1px solid #e6e8ec;
+        background: var(--olyra-surface);
+        border: 1px solid var(--olyra-border);
         border-top: none;
-        border-radius: 0 0 12px 12px;
-        padding: 1.1rem 1.2rem;
+        border-radius: 0 0 16px 16px;
+        padding: 1.2rem 1.35rem;
         margin-bottom: 1rem;
-        box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04);
+        box-shadow: 0 2px 8px rgba(35, 9, 34, 0.04);
     }
 
-    /* --- Status Badges --- */
+    /* --- Stepper visuel 5 étapes --- */
+    .stepper-wrap {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.7rem;
+        margin: 0.85rem 0 1.2rem 0;
+        animation: fadeInUp 0.45s var(--olyra-ease) both;
+    }
+
+    .step-card {
+        background: var(--olyra-surface);
+        border: 1px solid var(--olyra-border);
+        border-radius: 14px;
+        padding: 0.85rem 0.9rem;
+        transition: transform 0.2s var(--olyra-ease), border-color 0.2s var(--olyra-ease);
+    }
+
+    .step-card.is-done {
+        border-color: #BBF7D0;
+        background: #F8FFF9;
+    }
+
+    .step-card.is-action {
+        background: linear-gradient(135deg, #2B0D2B 0%, #230922 100%);
+        border: 1.5px solid var(--olyra-lime);
+        box-shadow: 0 8px 20px rgba(35, 9, 34, 0.14);
+    }
+
+    .step-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        background: var(--olyra-surface-soft);
+        border: 1px solid var(--olyra-border);
+        color: var(--olyra-ink);
+        font-size: 0.76rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .step-card.is-done .step-num {
+        background: #DCFCE7;
+        border-color: #86EFAC;
+        color: #14532D;
+    }
+
+    .step-card.is-action .step-num {
+        background: var(--olyra-lime);
+        border-color: var(--olyra-lime);
+        color: var(--olyra-ink-dark);
+    }
+
+    .step-title {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--olyra-ink);
+    }
+
+    .step-card.is-action .step-title {
+        color: #FFFFFF;
+    }
+
+    .step-sub {
+        font-size: 0.75rem;
+        color: var(--olyra-muted);
+        margin-top: 0.3rem;
+        line-height: 1.35;
+    }
+
+    .step-card.is-action .step-sub {
+        color: var(--olyra-lavender);
+    }
+
+    /* --- Badges & Statuts --- */
     .pill {
         display: inline-flex;
         align-items: center;
         gap: 0.35rem;
-        padding: 0.24rem 0.68rem;
+        padding: 0.25rem 0.72rem;
         border-radius: 999px;
         font-size: 0.74rem;
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: 0.01em;
         white-space: nowrap;
     }
 
-    .pill-gold {
-        background: #fdf8e7;
-        border: 1px solid #e4c96f;
-        color: #8a6404;
+    .pill-lime {
+        background: var(--olyra-lime);
+        border: 1px solid var(--olyra-lime);
+        color: var(--olyra-ink-dark);
     }
 
-    .pill-dark {
-        background: #111827;
-        border: 1px solid #111827;
-        color: #f9fafb;
+    .pill-aubergine {
+        background: var(--olyra-aubergine);
+        border: 1px solid var(--olyra-aubergine);
+        color: #FFFFFF;
     }
 
     .pill-pass {
-        background: #ecfdf5;
-        border: 1px solid #a7f3d0;
-        color: #065f46;
+        background: #DCFCE7;
+        border: 1px solid #86EFAC;
+        color: #14532D;
     }
 
     .pill-warn {
-        background: #fffbeb;
-        border: 1px solid #fcd34d;
-        color: #92400e;
+        background: #FEF3C7;
+        border: 1px solid #FCD34D;
+        color: #713F12;
     }
 
     .pill-fail {
-        background: #fef2f2;
-        border: 1px solid #fecaca;
-        color: #991b1b;
+        background: #FEE2E2;
+        border: 1px solid #FCA5A5;
+        color: #881B1B;
     }
 
     .pill-muted {
-        background: #f3f4f6;
-        border: 1px solid #d1d5db;
-        color: #374151;
+        background: var(--olyra-surface-soft);
+        border: 1px solid var(--olyra-border);
+        color: var(--olyra-muted);
     }
 
-    /* --- Content Blocks --- */
+    .badge-action-required {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+        background: var(--olyra-lime);
+        color: var(--olyra-ink-dark);
+        border: 1px solid #D4E652;
+        font-size: 0.69rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--olyra-lime);
+        display: inline-block;
+        animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    .live-dot-amber {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #D97706;
+        display: inline-block;
+        animation: pulseAmber 2s ease-in-out infinite;
+    }
+
+    /* --- Blocs de contenu --- */
     .draft-content-box {
-        background: #f9fafb;
-        border: 1px solid #e5e7eb;
-        border-left: 3px solid #c9a227;
-        border-radius: 9px;
-        padding: 0.95rem 1.1rem;
+        background: var(--olyra-surface-soft);
+        border: 1px solid var(--olyra-border);
+        border-left: 3px solid var(--olyra-aubergine);
+        border-radius: 12px;
+        padding: 1rem 1.15rem;
         white-space: pre-wrap;
         font-size: 0.9rem;
-        line-height: 1.55;
-        color: #1f2937;
+        line-height: 1.58;
+        color: var(--olyra-ink);
     }
 
     .meta-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
         gap: 0.75rem;
     }
 
     .meta-item {
-        background: #f9fafb;
-        border: 1px solid #eaecf0;
-        border-radius: 9px;
-        padding: 0.65rem 0.85rem;
+        background: var(--olyra-surface-soft);
+        border: 1px solid var(--olyra-border);
+        border-radius: 12px;
+        padding: 0.72rem 0.9rem;
     }
 
     .meta-key {
-        font-size: 0.72rem;
-        font-weight: 600;
-        color: #6b7280;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--olyra-muted);
         text-transform: uppercase;
         letter-spacing: 0.04em;
     }
 
     .meta-val {
-        font-size: 0.88rem;
-        font-weight: 600;
-        color: #111827;
-        margin-top: 0.18rem;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--olyra-ink);
+        margin-top: 0.2rem;
         word-break: break-word;
     }
 
-    /* --- Execution Timeline --- */
+    /* --- Timeline --- */
     .timeline-container {
         position: relative;
         padding-left: 1.85rem;
-        margin-top: 0.4rem;
+        margin-top: 0.5rem;
     }
 
     .timeline-container::before {
@@ -381,177 +606,203 @@ ADMIN_DASHBOARD_CSS = """
         top: 0.45rem;
         bottom: 0.45rem;
         width: 2px;
-        background: #e5e7eb;
+        background: var(--olyra-border);
     }
 
     .timeline-step {
         position: relative;
-        background: #ffffff;
-        border: 1px solid #e6e8ec;
-        border-radius: 11px;
-        padding: 0.78rem 1rem;
+        background: var(--olyra-surface);
+        border: 1px solid var(--olyra-border);
+        border-radius: 14px;
+        padding: 0.85rem 1.05rem;
         margin-bottom: 0.65rem;
-        box-shadow: 0 1px 2px rgba(17, 24, 39, 0.03);
+        box-shadow: 0 2px 6px rgba(35, 9, 34, 0.03);
     }
 
     .timeline-dot {
         position: absolute;
         left: -1.62rem;
-        top: 0.9rem;
+        top: 0.95rem;
         width: 14px;
         height: 14px;
         border-radius: 999px;
-        border: 2px solid #ffffff;
-        box-shadow: 0 0 0 2px #d1d5db;
-        background: #9ca3af;
+        border: 2px solid #FFFFFF;
+        box-shadow: 0 0 0 2px var(--olyra-border);
+        background: var(--olyra-muted);
     }
 
     .tl-completed .timeline-dot {
-        background: #10b981;
-        box-shadow: 0 0 0 2px #a7f3d0;
+        background: #16A34A;
+        box-shadow: 0 0 0 2px #86EFAC;
     }
 
     .tl-pending .timeline-dot {
-        background: #d4af37;
-        box-shadow: 0 0 0 2px #f3d673;
+        background: #D97706;
+        box-shadow: 0 0 0 2px #FCD34D;
     }
 
     .tl-warning .timeline-dot {
-        background: #f59e0b;
-        box-shadow: 0 0 0 2px #fde68a;
+        background: #EAB308;
+        box-shadow: 0 0 0 2px #FDE047;
     }
 
     .tl-failed .timeline-dot {
-        background: #ef4444;
-        box-shadow: 0 0 0 2px #fecaca;
+        background: #DC2626;
+        box-shadow: 0 0 0 2px #FCA5A5;
     }
 
-    /* --- Validation Cards --- */
+    /* --- Cartes de validation --- */
     .val-card {
-        background: #ffffff;
-        border: 1px solid #e6e8ec;
-        border-radius: 11px;
-        padding: 0.85rem 1rem;
+        background: var(--olyra-surface);
+        border: 1px solid var(--olyra-border);
+        border-radius: 14px;
+        padding: 0.95rem 1.05rem;
         height: 100%;
+        transition: border-color 0.2s var(--olyra-ease), transform 0.2s var(--olyra-ease);
     }
 
-    /* --- Discount / Policy Banners --- */
-    .alert-gold {
-        background: #fdf8e7;
-        border: 1px solid #e4c96f;
-        border-left: 4px solid #c9a227;
-        border-radius: 10px;
+    .val-card:hover {
+        border-color: var(--olyra-lime);
+        transform: translateY(-2px);
+    }
+
+    /* --- Alertes --- */
+    .alert-lime {
+        background: #FBFFE0;
+        border: 1px solid #D9EA5F;
+        border-left: 4px solid var(--olyra-aubergine);
+        border-radius: 12px;
         padding: 0.85rem 1rem;
-        color: #714f04;
+        color: var(--olyra-ink-dark);
         font-size: 0.87rem;
+        margin: 0.7rem 0;
+    }
+
+    .alert-coral {
+        background: #FEE2E2;
+        border: 1px solid #FCA5A5;
+        border-left: 4px solid #DC2626;
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+        color: #881B1B;
+        font-size: 0.86rem;
         margin: 0.65rem 0;
     }
 
-    .alert-red {
-        background: #fef2f2;
-        border: 1px solid #fecaca;
-        border-left: 4px solid #dc2626;
-        border-radius: 10px;
-        padding: 0.8rem 1rem;
-        color: #991b1b;
-        font-size: 0.86rem;
-        margin: 0.55rem 0;
-    }
-
     .alert-info {
-        background: #f9fafb;
-        border: 1px solid #e5e7eb;
-        border-left: 4px solid #111827;
-        border-radius: 10px;
-        padding: 0.78rem 1rem;
-        color: #374151;
+        background: var(--olyra-surface);
+        border: 1px solid var(--olyra-border);
+        border-left: 4px solid var(--olyra-aubergine);
+        border-radius: 12px;
+        padding: 0.82rem 1rem;
+        color: var(--olyra-muted);
         font-size: 0.85rem;
-        margin: 0.55rem 0;
+        margin: 0.6rem 0;
     }
 
-    /* --- Table Row Polish --- */
+    /* --- Tableau --- */
     .table-header-row {
-        font-size: 0.73rem;
-        font-weight: 700;
+        font-size: 0.71rem;
+        font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #6b7280;
-        padding: 0.5rem 0.25rem;
-        border-bottom: 1px solid #e5e7eb;
+        letter-spacing: 0.05em;
+        color: var(--olyra-muted);
+        padding: 0.55rem 0.2rem;
+        border-bottom: 1.5px solid var(--olyra-border);
     }
 
     .table-cell {
         font-size: 0.85rem;
-        color: #1f2937;
-        padding: 0.45rem 0.15rem;
+        color: var(--olyra-ink);
+        padding: 0.48rem 0.15rem;
         line-height: 1.38;
     }
 
-    /* --- Buttons & Inputs (Light Content Area) --- */
+    /* --- Boutons de la zone principale --- */
     .stMain .stButton > button {
-        border-radius: 9px !important;
-        font-weight: 600 !important;
-        font-size: 0.84rem !important;
-        border: 1px solid #d1d5db !important;
-        background: #ffffff !important;
-        color: #111827 !important;
-        transition: all 0.15s ease !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+        font-size: 0.85rem !important;
+        border: 1.5px solid var(--olyra-border) !important;
+        background: var(--olyra-surface) !important;
+        color: var(--olyra-ink) !important;
+        transition: all 0.25s var(--olyra-ease) !important;
     }
 
     .stMain .stButton > button:hover:not(:disabled) {
-        border-color: #c9a227 !important;
-        background: #fdf8e7 !important;
-        color: #111827 !important;
+        border-color: var(--olyra-aubergine) !important;
+        background: var(--olyra-surface-soft) !important;
+        color: var(--olyra-ink) !important;
+        transform: translateY(-1px);
     }
 
     .stMain .stButton > button[kind="primary"] {
-        background: #111827 !important;
-        border: 1px solid #111827 !important;
-        color: #f9fafb !important;
+        background: var(--olyra-lime) !important;
+        border: 1.5px solid var(--olyra-lime) !important;
+        color: var(--olyra-ink-dark) !important;
+        box-shadow: 0 4px 14px rgba(232, 245, 122, 0.45) !important;
     }
 
     .stMain .stButton > button[kind="primary"]:hover:not(:disabled) {
-        background: #1f2937 !important;
-        border-color: #c9a227 !important;
-        color: #f3d673 !important;
+        background: var(--olyra-lime-bright) !important;
+        border-color: var(--olyra-aubergine) !important;
+        color: var(--olyra-ink-dark) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(35, 9, 34, 0.12) !important;
     }
 
     .stMain .stDownloadButton > button {
-        border-radius: 9px !important;
-        font-weight: 600 !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
         font-size: 0.84rem !important;
-        border: 1px solid #c9a227 !important;
-        background: #fdf8e7 !important;
-        color: #714f04 !important;
+        border: 1.5px solid var(--olyra-aubergine) !important;
+        background: var(--olyra-surface) !important;
+        color: var(--olyra-aubergine) !important;
+        transition: all 0.25s var(--olyra-ease) !important;
+    }
+
+    .stMain .stDownloadButton > button:hover {
+        background: var(--olyra-lime) !important;
+        border-color: var(--olyra-lime) !important;
+        color: var(--olyra-ink-dark) !important;
     }
 
     .stMain div[data-testid="stTextArea"] textarea,
     .stMain div[data-testid="stTextInput"] input {
-        background-color: #ffffff !important;
-        color: #111827 !important;
-        border: 1px solid #d1d5db !important;
-        border-radius: 9px !important;
+        background-color: var(--olyra-surface) !important;
+        color: var(--olyra-ink) !important;
+        border: 1.5px solid var(--olyra-border) !important;
+        border-radius: 10px !important;
     }
 
     .stMain div[data-testid="stTextArea"] textarea:focus,
     .stMain div[data-testid="stTextInput"] input:focus {
-        border-color: #c9a227 !important;
-        box-shadow: 0 0 0 1px #c9a227 !important;
+        border-color: var(--olyra-aubergine) !important;
+        box-shadow: 0 0 0 2px rgba(232, 245, 122, 0.55) !important;
     }
 
     div[data-testid="stExpander"] {
-        background: #ffffff;
-        border: 1px solid #e6e8ec;
-        border-radius: 12px;
+        background: var(--olyra-surface);
+        border: 1px solid var(--olyra-border);
+        border-radius: 14px;
     }
 
-    /* Responsive tweaks */
-    @media (max-width: 900px) {
+    /* Responsive */
+    @media (max-width: 1100px) {
+        .stepper-wrap {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 720px) {
         .page-title {
-            font-size: 1.3rem;
+            font-size: 1.45rem;
         }
         .kpi-value {
-            font-size: 1.4rem;
+            font-size: 1.5rem;
+        }
+        .stepper-wrap {
+            grid-template-columns: 1fr;
         }
     }
 </style>
